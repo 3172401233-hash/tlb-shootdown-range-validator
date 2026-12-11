@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tlb-shootdown-range-validator"
+version = "0.1.0"
+description = "Deterministic generation-fenced TLB range shootdown and memory-reuse validator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tlb-shootdown-range-validator = "tlb_shootdown_range_validator.acceptance:main"
+
+[tool.setuptools.packages.find]
+include = ["tlb_shootdown_range_validator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
